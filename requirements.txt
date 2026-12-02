@@ -1,0 +1,4 @@
+GaiaXPy==3.0.0
+numpy
+pyarrow
+h5py
