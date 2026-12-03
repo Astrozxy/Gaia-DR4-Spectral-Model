@@ -2,8 +2,8 @@
 """External ADQL check of local Sherlock matches / 对 Sherlock 本地匹配做外部验证。
 
 Run on Sherlock in the existing astronomy environment / 在 Sherlock 已有天文环境运行:
-    python verify_orion_matches.py all_candidate_pairs.parquet check_out
-    python verify_orion_matches.py all_candidate_pairs.parquet check_all --limit 0
+    python -m validation.verify_orion_matches all_candidate_pairs.parquet check_out
+    python -m validation.verify_orion_matches all_candidate_pairs.parquet check_all --limit 0
 
 Input / 输入: local candidate-pair Parquet, with integer source_id (DR4) and
              dr3_source_id. Other columns, including local flags, are preserved.

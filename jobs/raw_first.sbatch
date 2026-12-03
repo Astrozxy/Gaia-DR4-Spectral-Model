@@ -8,8 +8,9 @@
 set -euo pipefail
 source "$HOME/envs/astro/activate-sherlock.sh"
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
-cd "$SCRATCH/harmonized_xp_dr4_20261203/raw_first_code"
+# Submit from the repository root / 从仓库根目录提交。
+cd "$SLURM_SUBMIT_DIR"
 # Validate the changed workflow, then export both raw files.
 # 先验证修改后的流程，再导出两份原始文件。
-python -u check_raw_first.py
+python -u -m validation.check_raw_first
 python -u export_simple.py raw

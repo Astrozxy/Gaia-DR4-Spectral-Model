@@ -176,7 +176,7 @@ def save_context(f, rows):
     stream = io.BytesIO()
     with tarfile.open(fileobj=stream, mode='w:gz') as tar:
         tar.add(Path(gaiaxpy.__file__).parent, arcname='gaiaxpy')
-        for name in ('export_simple.py', 'project.py', 'h5tables.py', 'rebuild_basic.py', 'validate_orion.py'):
+        for name in ('export_simple.py', 'project.py', 'h5tables.py', 'rebuild_basic.py'):
             tar.add(Path(__file__).with_name(name), arcname='code/' + name)
     f['provenance/reconstruction_tar_gz'] = np.frombuffer(stream.getvalue(), dtype='u1')
     for name in ('metadata', 'download_validation'):
