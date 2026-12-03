@@ -12,5 +12,6 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 cd "$SLURM_SUBMIT_DIR"
 # Validate the changed workflow, then export both raw files.
 # 先验证修改后的流程，再导出两份原始文件。
+python -u h5tables.py
 python -u -m validation.check_raw_first
 python -u export_simple.py raw
