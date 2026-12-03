@@ -42,7 +42,7 @@ for label, unique in [('one_to_one', True), ('ambiguous', False)]:
             b = expected[name].combine_chunks()
             assert a.is_null().equals(b.is_null()), name
             if pa.types.is_floating(a.type):
-                np.testing.assert_array_equal(a.to_numpy(), b.to_numpy())
+                np.testing.assert_array_equal(a.to_numpy(zero_copy_only=False), b.to_numpy(zero_copy_only=False))
             elif pa.types.is_list(a.type):
                 np.testing.assert_array_equal(a.offsets, b.offsets)
                 np.testing.assert_array_equal(a.values, b.values)
