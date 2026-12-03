@@ -87,6 +87,8 @@ def main():
     parser.add_argument('output', type=Path, help='New output directory / 新输出目录')
     parser.add_argument('--limit', type=int, default=20, help='DR4 IDs to check; 0 = all / DR4 数量，0 为全部')
     parser.add_argument('--batch-size', type=int, default=200, help='IDs per ADQL query / 每次查询的 ID 数量')
+    parser.add_argument('--xp-file', type=Path, help='Check every DR4 in this XP Parquet, including unmatched sources / 包括无匹配源的完整 XP 文件')
+    parser.add_argument('--require-identical', action='store_true', help='Fail on additional official pairs too / 官方多出候选时也停止')
     args = parser.parse_args()
     if args.limit < 0 or not 1 <= args.batch_size <= 1000:
         parser.error('Require limit >= 0 and 1 <= batch-size <= 1000')
@@ -99,6 +101,11 @@ def main():
         assert pd.api.types.is_integer_dtype(pairs[key]), 'Input IDs must be integers / 输入 ID 必须为整数'
     assert len(pairs) > 0 and not pairs.duplicated(PAIR).any()
     dr4_ids = np.sort(pairs['source_id'].unique())
+    if args.xp_file:
+        xp_ids = pd.read_parquet(args.xp_file, columns=['source_id'])['source_id']
+        assert pd.api.types.is_integer_dtype(xp_ids) and not xp_ids.isna().any()
+        assert xp_ids.is_unique and pairs['source_id'].isin(xp_ids).all()
+        dr4_ids = np.sort(xp_ids.to_numpy())
     if args.limit > 0:
         dr4_ids = dr4_ids[:args.limit]
     pairs = pairs[pairs['source_id'].isin(dr4_ids)].copy()
@@ -127,6 +134,9 @@ def main():
     verified = pairs.merge(official, on=PAIR, how='left', validate='one_to_one')
     verified['pair_found_adql'] = verified['pair_found_adql'].fillna(False)
     counts = neighbours.groupby('source_id')['dr3_source_id'].nunique()
+    source_check = pd.DataFrame({'source_id': dr4_ids})
+    source_check['n_dr3_neighbours_adql'] = source_check['source_id'].map(counts).fillna(0).astype('int64')
+    source_check.to_parquet(args.output / 'all_dr4_sources.parquet', index=False)
     verified['n_dr3_neighbours_adql'] = verified['source_id'].map(counts).fillna(0).astype('int64')
     verified['unique_dr3_neighbour_adql'] = verified['n_dr3_neighbours_adql'] == 1
     verified.to_parquet(args.output / 'verified_pairs.parquet', index=False)
@@ -134,6 +144,7 @@ def main():
     summary = {
         'checked_at_utc': datetime.now(timezone.utc).isoformat(),
         'tap_url': TAP_URL, 'input_file': str(args.pairs),
+        'xp_file': str(args.xp_file) if args.xp_file else None,
         'forward_matching': 'local input; not queried online',
         'dr4_ids_checked': len(dr4_ids), 'local_pairs_checked': len(pairs),
         'official_pairs_returned': len(neighbours),
@@ -141,6 +152,7 @@ def main():
         'all_local_pairs_confirmed': len(missing) == 0,
         'same_pair_set': len(missing) == 0 and len(additional) == 0,
         'dr4_with_one_dr3': int((counts == 1).sum()),
+        'dr4_without_dr3': int((source_check['n_dr3_neighbours_adql'] == 0).sum()),
         'dr4_with_multiple_dr3': int((counts > 1).sum()),
         'global_dr3_uniqueness_checked': False,
         'quality_cuts_applied': False,
@@ -149,6 +161,8 @@ def main():
     print(json.dumps(summary, indent=2))
     if len(missing) > 0:
         raise SystemExit('Some local pairs were not returned / 部分本地匹配未被官方返回')
+    if args.require_identical and len(additional) > 0:
+        raise SystemExit('Additional official pairs found / 官方返回了额外候选')
 
 
 if __name__ == '__main__':
