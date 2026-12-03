@@ -29,7 +29,10 @@ def append_table(group, table):
         col = table[field.name].chunk(0) if len(table) else pa.array([], type=field.type)
         g = group.require_group(field.name)
         extend(g, 'valid', col.is_valid().to_numpy(zero_copy_only=False))
-        if pa.types.is_list(field.type) or pa.types.is_large_list(field.type):
+        if pa.types.is_null(field.type):
+            # Empty object columns can have Arrow null type / 空对象列可能为 Arrow null 类型。
+            extend(g, 'values', np.zeros(len(col), dtype='u1'))
+        elif pa.types.is_list(field.type) or pa.types.is_large_list(field.type):
             offsets = col.offsets.to_numpy().astype('int64')
             values = col.values.slice(int(offsets[0]), int(offsets[-1] - offsets[0]))
             old = len(g['values']) if 'values' in g else 0
@@ -58,7 +61,9 @@ def read_table(group, start=0, stop=None):
     for field in schema:
         g = group[field.name]
         mask = ~g['valid'][start:stop]
-        if pa.types.is_list(field.type) or pa.types.is_large_list(field.type):
+        if pa.types.is_null(field.type):
+            arr = pa.nulls(stop - start)
+        elif pa.types.is_list(field.type) or pa.types.is_large_list(field.type):
             offsets = g['offsets'][start:stop + 1]
             a, b = int(offsets[0]), int(offsets[-1])
             values = pa.array(g['values'][a:b], type=field.type.value_type,
@@ -83,7 +88,8 @@ def verify_roundtrip():
     sample = pa.table({'id': pa.array([2**62 + 3, None, 7], type=pa.int64()),
                        'float': pa.array([np.nan, None, 1.25], type=pa.float32()),
                        'list': pa.array([[1., None], None, []], type=pa.list_(pa.float32())),
-                       'str': ['中文', None, ''], 'flag': [True, None, False]})
+                       'str': ['中文', None, ''], 'flag': [True, None, False],
+                       'null_type': pa.nulls(3)})
     sample = sample.replace_schema_metadata({'unit': 'original'})
     with tempfile.TemporaryFile() as tmp:
         with h5py.File(tmp, 'w') as f:
@@ -100,6 +106,12 @@ def verify_roundtrip():
                 else:
                     assert a.equals(b), field.name
             assert read_table(g, 1, 3).drop(['float']).equals(sample.slice(1).drop(['float']))
+            # An empty audit table must preserve its null-typed columns.
+            # 空审计表也必须保留 null 类型列。
+            empty = f.create_group('empty')
+            append_table(empty, sample.slice(0, 0))
+            restored = read_table(empty)
+            assert restored.equals(sample.slice(0, 0), check_metadata=True)
     print('Lossless HDF5 roundtrip passed: int64 IDs, lists, nulls, NaNs, strings, metadata.')
 
 
