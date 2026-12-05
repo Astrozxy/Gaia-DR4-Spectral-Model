@@ -1,0 +1,482 @@
+[
+  {
+    "file": "trainingset_part01.h5",
+    "start": 0,
+    "rows": 128,
+    "seconds": 0.6285177394747734,
+    "bytes": 4176618,
+    "status_counts": [
+      128,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_inverse_residual": 5.277826904824804e-11,
+    "floored": 0
+  },
+  {
+    "file": "trainingset_part01.h5",
+    "start": 486661,
+    "rows": 128,
+    "seconds": 0.44634535536170006,
+    "bytes": 4143322,
+    "status_counts": [
+      128,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_inverse_residual": 2.3318519451234376e-11,
+    "floored": 0
+  },
+  {
+    "file": "trainingset_part01.h5",
+    "start": 973194,
+    "rows": 128,
+    "seconds": 0.42378923296928406,
+    "bytes": 4167459,
+    "status_counts": [
+      128,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_inverse_residual": 5.804852821439424e-11,
+    "floored": 0
+  },
+  {
+    "file": "trainingset_part02.h5",
+    "start": 0,
+    "rows": 128,
+    "seconds": 0.574687834829092,
+    "bytes": 4148028,
+    "status_counts": [
+      128,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_inverse_residual": 7.690289918797526e-11,
+    "floored": 0
+  },
+  {
+    "file": "trainingset_part02.h5",
+    "start": 486660,
+    "rows": 128,
+    "seconds": 0.4504431113600731,
+    "bytes": 4132302,
+    "status_counts": [
+      128,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_inverse_residual": 1.581371312064179e-11,
+    "floored": 0
+  },
+  {
+    "file": "trainingset_part02.h5",
+    "start": 973192,
+    "rows": 128,
+    "seconds": 0.42351972311735153,
+    "bytes": 4153004,
+    "status_counts": [
+      128,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_inverse_residual": 4.902031631021391e-11,
+    "floored": 0
+  },
+  {
+    "file": "trainingset_part03.h5",
+    "start": 0,
+    "rows": 128,
+    "seconds": 0.5590668730437756,
+    "bytes": 4163832,
+    "status_counts": [
+      128,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_inverse_residual": 1.3197344837815364e-10,
+    "floored": 0
+  },
+  {
+    "file": "trainingset_part03.h5",
+    "start": 486661,
+    "rows": 128,
+    "seconds": 0.4567278139293194,
+    "bytes": 4147777,
+    "status_counts": [
+      128,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_inverse_residual": 4.884272458449435e-11,
+    "floored": 0
+  },
+  {
+    "file": "trainingset_part03.h5",
+    "start": 973194,
+    "rows": 128,
+    "seconds": 0.4394613318145275,
+    "bytes": 4159159,
+    "status_counts": [
+      128,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_inverse_residual": 2.50896907052977e-10,
+    "floored": 0
+  },
+  {
+    "file": "trainingset_part04.h5",
+    "start": 0,
+    "rows": 128,
+    "seconds": 0.5667119510471821,
+    "bytes": 4137245,
+    "status_counts": [
+      128,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_inverse_residual": 1.0896925215159259e-10,
+    "floored": 0
+  },
+  {
+    "file": "trainingset_part04.h5",
+    "start": 486660,
+    "rows": 128,
+    "seconds": 0.46017803624272346,
+    "bytes": 4143956,
+    "status_counts": [
+      128,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_inverse_residual": 1.2609024220509672e-10,
+    "floored": 0
+  },
+  {
+    "file": "trainingset_part04.h5",
+    "start": 973193,
+    "rows": 128,
+    "seconds": 0.4393815901130438,
+    "bytes": 4131032,
+    "status_counts": [
+      128,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_inverse_residual": 1.830109050011458e-11,
+    "floored": 0
+  },
+  {
+    "file": "trainingset_part05.h5",
+    "start": 0,
+    "rows": 128,
+    "seconds": 0.5460431668907404,
+    "bytes": 4167926,
+    "status_counts": [
+      128,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_inverse_residual": 1.8459913691763073e-10,
+    "floored": 0
+  },
+  {
+    "file": "trainingset_part05.h5",
+    "start": 486661,
+    "rows": 128,
+    "seconds": 0.45584825426340103,
+    "bytes": 4134841,
+    "status_counts": [
+      128,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_inverse_residual": 6.132896997667699e-12,
+    "floored": 0
+  },
+  {
+    "file": "trainingset_part05.h5",
+    "start": 973194,
+    "rows": 128,
+    "seconds": 0.4452214054763317,
+    "bytes": 4144510,
+    "status_counts": [
+      128,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_inverse_residual": 2.0917702256137934e-09,
+    "floored": 0
+  },
+  {
+    "file": "trainingset_part06.h5",
+    "start": 0,
+    "rows": 128,
+    "seconds": 0.537266343832016,
+    "bytes": 4139714,
+    "status_counts": [
+      128,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_inverse_residual": 2.2584103782553845e-11,
+    "floored": 0
+  },
+  {
+    "file": "trainingset_part06.h5",
+    "start": 486660,
+    "rows": 128,
+    "seconds": 0.44388724491000175,
+    "bytes": 4175739,
+    "status_counts": [
+      128,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_inverse_residual": 1.7980169753312243e-10,
+    "floored": 0
+  },
+  {
+    "file": "trainingset_part06.h5",
+    "start": 973192,
+    "rows": 128,
+    "seconds": 0.42507725208997726,
+    "bytes": 4158917,
+    "status_counts": [
+      128,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_inverse_residual": 2.095908932355639e-09,
+    "floored": 0
+  },
+  {
+    "file": "trainingset_part07.h5",
+    "start": 0,
+    "rows": 128,
+    "seconds": 0.5412619933485985,
+    "bytes": 4158025,
+    "status_counts": [
+      128,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_inverse_residual": 6.79215120258363e-11,
+    "floored": 0
+  },
+  {
+    "file": "trainingset_part07.h5",
+    "start": 486660,
+    "rows": 128,
+    "seconds": 0.4935110155493021,
+    "bytes": 4184892,
+    "status_counts": [
+      128,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_inverse_residual": 7.623785306552944e-10,
+    "floored": 0
+  },
+  {
+    "file": "trainingset_part07.h5",
+    "start": 973193,
+    "rows": 128,
+    "seconds": 0.4240728374570608,
+    "bytes": 4157308,
+    "status_counts": [
+      128,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_inverse_residual": 5.68500881230791e-09,
+    "floored": 0
+  },
+  {
+    "file": "trainingset_part08.h5",
+    "start": 0,
+    "rows": 128,
+    "seconds": 0.5407659709453583,
+    "bytes": 4165433,
+    "status_counts": [
+      128,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_inverse_residual": 1.754209667626289e-10,
+    "floored": 0
+  },
+  {
+    "file": "trainingset_part08.h5",
+    "start": 486662,
+    "rows": 128,
+    "seconds": 0.44399733282625675,
+    "bytes": 4146541,
+    "status_counts": [
+      128,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_inverse_residual": 3.032757572706083e-11,
+    "floored": 0
+  },
+  {
+    "file": "trainingset_part08.h5",
+    "start": 973196,
+    "rows": 128,
+    "seconds": 0.424135971814394,
+    "bytes": 4164650,
+    "status_counts": [
+      128,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_inverse_residual": 1.638867736484727e-10,
+    "floored": 0
+  },
+  {
+    "file": "trainingset_part09.h5",
+    "start": 0,
+    "rows": 128,
+    "seconds": 0.5585897155106068,
+    "bytes": 4150343,
+    "status_counts": [
+      128,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_inverse_residual": 4.119906657498718e-11,
+    "floored": 0
+  },
+  {
+    "file": "trainingset_part09.h5",
+    "start": 486661,
+    "rows": 128,
+    "seconds": 0.4473099075257778,
+    "bytes": 4167482,
+    "status_counts": [
+      128,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_inverse_residual": 7.997215890764108e-11,
+    "floored": 0
+  },
+  {
+    "file": "trainingset_part09.h5",
+    "start": 973195,
+    "rows": 128,
+    "seconds": 0.4287794176489115,
+    "bytes": 4159333,
+    "status_counts": [
+      128,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_inverse_residual": 2.373456442624729e-11,
+    "floored": 0
+  },
+  {
+    "file": "trainingset_part10.h5",
+    "start": 0,
+    "rows": 128,
+    "seconds": 0.5647275820374489,
+    "bytes": 4178282,
+    "status_counts": [
+      128,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_inverse_residual": 8.200103428865327e-10,
+    "floored": 0
+  },
+  {
+    "file": "trainingset_part10.h5",
+    "start": 486660,
+    "rows": 128,
+    "seconds": 0.45472160167992115,
+    "bytes": 4159385,
+    "status_counts": [
+      128,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_inverse_residual": 2.938371161214768e-11,
+    "floored": 0
+  },
+  {
+    "file": "trainingset_part10.h5",
+    "start": 973193,
+    "rows": 128,
+    "seconds": 0.4370902292430401,
+    "bytes": 4143075,
+    "status_counts": [
+      128,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_inverse_residual": 8.771950198477542e-11,
+    "floored": 0
+  }
+]
